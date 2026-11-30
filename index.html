@@ -693,8 +693,8 @@ h1,h2,h3{font-family:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif}
 .rvgrid{gap:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .rvstory{border-radius:24px;transition:transform .25s,box-shadow .25s}.rvstory:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.1)}
 .rvsection .rvgrid:not(.rvmore .rvgrid)>.rvstory:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr;align-items:stretch}.rvsection .rvgrid>.rvstory:first-child .rvvisual,.rvsection .rvgrid>.rvstory:first-child .rvvisual img{height:100%}.rvsection .rvgrid>.rvstory:first-child .rvt{font-size:clamp(24px,2.6vw,34px)}.rvsection .rvgrid>.rvstory:first-child .rvstorybody{align-self:center;padding:28px}
-.rvvisual{background:var(--k,#f5f3ee)}.rvvisual img{mix-blend-mode:multiply;aspect-ratio:8/5;object-fit:cover}
-.rvvisual figcaption{display:none}
+.rvvisual{background:var(--k,#f5f3ee)}.rvvisual img{aspect-ratio:8/5;object-fit:cover}
+.rvvisual{position:relative}.rvvisual figcaption{position:absolute;left:12px;bottom:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.5);padding:3px 10px;border-radius:99px}
 .k-musica{--k:#f7c25b}.k-cine{--k:#9db7f0}.k-escena{--k:#f2a0b4}.k-ayudas{--k:#f58a90}.k-libros{--k:#8fd0b5}.k-patrimonio{--k:#e6c9a0}.k-arte{--k:#c8a6e8}.k-cultura{--k:#f9d77e}
 .rvt{font-size:20px;letter-spacing:-.02em;line-height:1.2}
 @media(max-width:860px){.rvgrid{grid-template-columns:1fr}.rvsection .rvgrid>.rvstory:first-child{display:block}}
@@ -837,7 +837,7 @@ function revistaVisual(x){
  const t=((x.category||'')+' '+(x.title||'')).toLowerCase();
  const key=/libro|lectura|literatur|encuadern|llibre|bibliotec/.test(t)?'libros':/músic|music|concert|òpera|opera|jazz/.test(t)?'musica':/cine|cinema|audiovisual|películ|film/.test(t)?'cine':/teatr|escén|escen|dansa|danza|circ/.test(t)?'escena':/ayuda|ajut|beca|convocatoria|subvenc/.test(t)?'ayudas':/museo|museu|patrimoni|arqueol/.test(t)?'patrimonio':/arte|artíst|artístic|expos|pintur|fotograf/.test(t)?'arte':'cultura';
  const labels={libros:'Libros y lectura',musica:'Música',cine:'Cine y audiovisual',escena:'Artes escénicas',ayudas:'Ayudas y convocatorias',patrimonio:'Museos y patrimonio',arte:'Arte y exposiciones',cultura:'Vida cultural'};
- return '<figure class="rvvisual k-'+key+'"><img src="images/revista-'+key+'.svg" alt="Ilustración editorial: '+labels[key]+'. No es una fotografía del evento." width="720" height="450" loading="lazy"><figcaption>Ilustración editorial de tengoBolo · '+labels[key]+'</figcaption></figure>';
+ return '<figure class="rvvisual k-'+key+'"><img src="images/foto/rv-'+key+'.jpg" alt="Foto de archivo libre de derechos: '+labels[key]+'. No es una fotografía del evento." width="1200" height="800" loading="lazy"><figcaption>Foto de archivo · '+labels[key]+'</figcaption></figure>';
 }
 async function revista(v){
   v.innerHTML='<h2>Revista cultural</h2><p class="meta">Cargando…</p>';
@@ -867,6 +867,7 @@ async function revista(v){
   }
   h+='</div>';
   if(upd&&Date.now()-upd.getTime()>4*864e5)h+=msg('warn','Estos datos llevan varios días sin actualizarse; estamos revisando la conexión con las fuentes.');
+  h+='<details class="card" style="margin-top:30px"><summary><b>Créditos de las fotos de archivo</b></summary><p class="meta">Fotos de archivo libres de derechos (CC0 o dominio público) de Wikimedia Commons, usadas como ambientación. No muestran el evento concreto. <a href="images/foto/CREDITOS.md">Lista de fuentes y licencias</a>.</p></details>';
   v.innerHTML=h;
 }
 function tablonSec(c,q,m,v){loading(c,async()=>{
@@ -919,7 +920,7 @@ function home(v){
   v.innerHTML=`${confirmed?msg('ok','Correo confirmado. Ya puedes entrar con tu cuenta.'):''}${failed?msg('err','El enlace del correo no es válido o ha caducado. Crea la cuenta otra vez o pide un correo nuevo.'):''}
   
   <section class="land">
-    <img class="lart a" src="images/arte-0.svg" alt="" aria-hidden="true"><img class="lart b" src="images/arte-2.svg" alt="" aria-hidden="true"><img class="lart c" src="images/arte-4.svg" alt="" aria-hidden="true"><img class="lart d" src="images/arte-7.svg" alt="" aria-hidden="true">
+    <img class="lart a" src="images/foto/d-pintura.jpg" alt="" aria-hidden="true"><img class="lart b" src="images/foto/d-danza.jpg" alt="" aria-hidden="true"><img class="lart c" src="images/foto/d-musica.jpg" alt="" aria-hidden="true"><img class="lart d" src="images/foto/d-circo.jpg" alt="" aria-hidden="true">
     <img class="lheart" src="logo-heart-b-alpha.png" alt="Corazón negro chorreante de TengoBolo" width="170" height="170">
     <h2 class="lwm">tengo<b>B</b>olo</h2>
     <p class="ltag">La red social de los artistas.</p>
@@ -951,7 +952,7 @@ function home(v){
       </ul></details>
     </section>
   </div>
-  <section class="mosaico" aria-label="Disciplinas"><p class="eyebrow">Artistas</p><h2>Cada disciplina, un mundo.</h2><div class="mgrid">${[['Música',1],['Pintura',5],['Danza',2],['Teatro',6],['Magia',3],['Escultura y fotografía',8],['Circo',9]].map(([n,k])=>`<button data-go="entrar" data-role="artist" style="background-image:url(images/arte-${k}.svg)"><b>${n}</b></button>`).join('')}</div></section>
+  <section class="mosaico" aria-label="Disciplinas"><p class="eyebrow">Artistas</p><h2>Cada disciplina, un mundo.</h2><div class="mgrid">${[['Música','musica'],['Pintura','pintura'],['Danza','danza'],['Teatro','teatro'],['Magia','magia'],['Escultura','escultura'],['Circo','circo']].map(([n,k])=>`<button data-go="entrar" data-role="artist" style="background-image:url(images/foto/d-${k}.jpg)"><b>${n}</b></button>`).join('')}</div></section>
   ${session&&me?'':`<section class="banda-f"><img src="logo-heart-b-alpha.png" alt="" width="110" height="110"><h2>Entra ahora<br>como fundador.</h2><button data-go="entrar" data-role="artist">Crear mi perfil de artista</button></section>`}
   ${adSlot('inicio')}
   <section class="discb" aria-label="Disciplinas y para quien">
