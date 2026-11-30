@@ -626,6 +626,78 @@ label.pfile span.btn.sec{background:#f0f0ed;border:0;border-radius:10px;padding:
 .invite-card a.btn{display:inline-flex;text-decoration:none;align-items:center;justify-content:center;min-height:46px;padding:12px 20px;box-sizing:border-box}
 .invite-card .invite-note{font-size:12px;color:#62625c;margin:12px 0 0}
 @media(max-width:620px){.invite-card{grid-template-columns:1fr;gap:14px;padding:22px}.invite-heart{width:106px;height:116px;justify-self:center}.invite-card h3{font-size:24px}.invite-card textarea{min-height:168px}.invite-card .invite-actions a{width:100%}}
+
+/* ===== Rediseño artístico (vista previa) ===== */
+#view article.card[style*="max-width:780px"]{max-width:none!important;display:grid;grid-template-columns:1.15fr 1fr;border-radius:28px}
+#view article.card[style*="max-width:780px"]>img{height:100%!important;object-fit:contain;background:#f5f3ee}
+@media(max-width:860px){#view article.card[style*="max-width:780px"]{grid-template-columns:1fr}}
+:root{--rojo:#e0323c;--amar:#f5b335;--azul:#2b59c3;--rosa:#e8a3b4;--verde:#2e8b6e;--crema:#f6efe6}
+html{background:#fffaf4}
+body{background:
+ radial-gradient(900px 520px at 8% -4%,rgba(245,179,53,.38),transparent 62%),
+ radial-gradient(760px 520px at 98% 6%,rgba(224,50,60,.24),transparent 60%),
+ radial-gradient(800px 600px at 90% 52%,rgba(43,89,195,.18),transparent 62%),
+ radial-gradient(900px 640px at 0% 78%,rgba(232,163,180,.38),transparent 62%),
+ radial-gradient(700px 500px at 60% 104%,rgba(46,139,110,.2),transparent 60%),#fffaf4;
+ background-attachment:fixed}
+h1,h2,h3{font-family:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif}
+.card,.door,.rvstory,.invite-card{background:rgba(255,255,255,.86);backdrop-filter:blur(6px)}
+@media(min-width:861px){
+ header{position:sticky;inset:auto;top:0;width:auto;height:auto;flex-direction:row;align-items:center;background:rgba(255,250,244,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:0;border-bottom:1px solid rgba(0,0,0,.06);padding:0 44px;gap:24px;z-index:30}
+ .bar{padding:16px 0;display:block}.zone{display:none}
+ nav{flex-direction:row;align-items:center;justify-content:flex-end;gap:4px;padding:0;overflow:visible;flex:1}
+ nav button{width:auto;min-height:40px;padding:0 16px;border-radius:999px;font-size:15px}
+ nav button .nico{display:none!important}
+ nav button[data-t=publicar]{margin:0 0 0 8px;background:var(--rojo);color:#fff;padding:0 22px}
+ nav button[data-t=publicar]:hover{background:#b3242c}
+ nav button[aria-current=true]{background:#141414;color:#fff}
+ nav button:hover{background:rgba(0,0,0,.06)}
+ nav{background:transparent!important;border:0!important}
+ main#view{margin:0 auto;padding:26px 44px 100px;max-width:1280px}
+ main#view>*{max-width:none}
+ footer{margin-left:0}
+}
+/* Portada */
+.land{padding:34px 12px 10px;position:relative;text-align:center}
+.land .lheart{width:clamp(190px,26vw,330px);height:auto;filter:drop-shadow(0 34px 44px rgba(0,0,0,.28));position:relative;z-index:2}
+.land .lwm{font-size:clamp(62px,12vw,132px);line-height:.92;letter-spacing:-.05em;font-weight:800;margin:-8px 0 8px;position:relative;z-index:2}
+.land .ltag{font-size:clamp(20px,2.6vw,30px);font-weight:700;letter-spacing:-.01em}
+.land .ltag::after{content:" Solo artistas.";color:var(--rojo)}
+.land .lsub{font-size:clamp(16px,1.6vw,19px);color:#555}
+.land .lbtn,.land .llink{border-radius:999px;padding:16px 30px;font-weight:700}
+.land .llink{background:#141414;color:#fff;text-decoration:none;border:0;min-height:52px;display:inline-flex;align-items:center}
+.lart{position:absolute;z-index:1;border-radius:22px;box-shadow:0 24px 50px rgba(0,0,0,.2);width:200px;height:240px;object-fit:cover;pointer-events:none}
+.lart.a{left:2%;top:14%;transform:rotate(-7deg)}.lart.b{left:5%;top:56%;width:150px;height:150px;transform:rotate(6deg)}
+.lart.c{right:2%;top:10%;transform:rotate(7deg)}.lart.d{right:4%;top:54%;width:150px;height:190px;transform:rotate(-6deg)}
+@media(max-width:1100px){.lart{width:130px;height:160px;opacity:.9}.lart.b,.lart.d{width:100px;height:100px}}
+@media(max-width:700px){.lart{display:none}}
+.mosaico{margin:70px 0 10px}
+.mosaico .eyebrow,.banda-f .eyebrow{font-size:13px;letter-spacing:.14em;color:var(--rojo);font-weight:800;text-transform:uppercase}
+.mosaico h2{font-size:clamp(34px,5vw,56px);letter-spacing:-.03em;margin:8px 0 26px}
+.mgrid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:170px;gap:14px}
+.mgrid button{border:0;padding:0;position:relative;border-radius:22px;overflow:hidden;cursor:pointer;background-size:cover;background-position:center;font:inherit;transition:transform .25s}
+.mgrid button:hover{transform:translateY(-4px) scale(1.01)}
+.mgrid button::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.5),transparent 50%)}
+.mgrid b{position:absolute;left:18px;top:16px;z-index:2;color:#fff;font-size:21px;letter-spacing:-.01em;text-align:left}
+.mgrid button:nth-child(1){grid-column:span 2;grid-row:span 2}.mgrid button:nth-child(4){grid-row:span 2}.mgrid button:nth-child(6){grid-column:span 2}
+@media(max-width:700px){.mgrid{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px}.mgrid button:nth-child(n){grid-column:auto;grid-row:auto}.mgrid button:nth-child(1){grid-column:span 2}}
+.banda-f{margin:60px 0 0;background:#111;color:#fff;border-radius:32px;padding:44px 48px;display:flex;align-items:center;gap:36px;flex-wrap:wrap;position:relative;overflow:hidden}
+.banda-f::before{content:"";position:absolute;right:-80px;top:-120px;width:360px;height:360px;border-radius:50%;background:var(--rojo);opacity:.9}
+.banda-f img{width:110px;position:relative}.banda-f h2{margin:0;color:#fff;font-size:clamp(30px,4vw,48px);line-height:1.04;position:relative}
+.banda-f button{margin-left:auto;position:relative;border:0;border-radius:999px;background:#fff;color:#111;font:inherit;font-weight:800;padding:17px 32px;cursor:pointer}
+.door{border-radius:26px;padding:30px}.door h3{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.035em}
+.door .dbtn{border-radius:999px}
+/* Revista */
+#view>h2:first-child{font-size:clamp(46px,7vw,84px);letter-spacing:-.045em;line-height:.95;margin:16px 0 14px}
+.rvsection{margin:44px 0 54px}.rvsection>h3{font-size:clamp(26px,3vw,36px);letter-spacing:-.03em;margin-bottom:22px}
+.rvgrid{gap:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.rvstory{border-radius:24px;transition:transform .25s,box-shadow .25s}.rvstory:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.1)}
+.rvsection .rvgrid:not(.rvmore .rvgrid)>.rvstory:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr;align-items:stretch}.rvsection .rvgrid>.rvstory:first-child .rvvisual,.rvsection .rvgrid>.rvstory:first-child .rvvisual img{height:100%}.rvsection .rvgrid>.rvstory:first-child .rvt{font-size:clamp(24px,2.6vw,34px)}.rvsection .rvgrid>.rvstory:first-child .rvstorybody{align-self:center;padding:28px}
+.rvvisual{background:var(--k,#f5f3ee)}.rvvisual img{mix-blend-mode:multiply;aspect-ratio:8/5;object-fit:cover}
+.rvvisual figcaption{display:none}
+.k-musica{--k:#f7c25b}.k-cine{--k:#9db7f0}.k-escena{--k:#f2a0b4}.k-ayudas{--k:#f58a90}.k-libros{--k:#8fd0b5}.k-patrimonio{--k:#e6c9a0}.k-arte{--k:#c8a6e8}.k-cultura{--k:#f9d77e}
+.rvt{font-size:20px;letter-spacing:-.02em;line-height:1.2}
+@media(max-width:860px){.rvgrid{grid-template-columns:1fr}.rvsection .rvgrid>.rvstory:first-child{display:block}}
 </style>
 </head>
 <body>
@@ -765,7 +837,7 @@ function revistaVisual(x){
  const t=((x.category||'')+' '+(x.title||'')).toLowerCase();
  const key=/libro|lectura|literatur|encuadern|llibre|bibliotec/.test(t)?'libros':/músic|music|concert|òpera|opera|jazz/.test(t)?'musica':/cine|cinema|audiovisual|películ|film/.test(t)?'cine':/teatr|escén|escen|dansa|danza|circ/.test(t)?'escena':/ayuda|ajut|beca|convocatoria|subvenc/.test(t)?'ayudas':/museo|museu|patrimoni|arqueol/.test(t)?'patrimonio':/arte|artíst|artístic|expos|pintur|fotograf/.test(t)?'arte':'cultura';
  const labels={libros:'Libros y lectura',musica:'Música',cine:'Cine y audiovisual',escena:'Artes escénicas',ayudas:'Ayudas y convocatorias',patrimonio:'Museos y patrimonio',arte:'Arte y exposiciones',cultura:'Vida cultural'};
- return '<figure class="rvvisual"><img src="images/revista-'+key+'.svg" alt="Ilustración editorial: '+labels[key]+'. No es una fotografía del evento." width="720" height="450" loading="lazy"><figcaption>Ilustración editorial de tengoBolo · '+labels[key]+'</figcaption></figure>';
+ return '<figure class="rvvisual k-'+key+'"><img src="images/revista-'+key+'.svg" alt="Ilustración editorial: '+labels[key]+'. No es una fotografía del evento." width="720" height="450" loading="lazy"><figcaption>Ilustración editorial de tengoBolo · '+labels[key]+'</figcaption></figure>';
 }
 async function revista(v){
   v.innerHTML='<h2>Revista cultural</h2><p class="meta">Cargando…</p>';
@@ -847,9 +919,10 @@ function home(v){
   v.innerHTML=`${confirmed?msg('ok','Correo confirmado. Ya puedes entrar con tu cuenta.'):''}${failed?msg('err','El enlace del correo no es válido o ha caducado. Crea la cuenta otra vez o pide un correo nuevo.'):''}
   
   <section class="land">
+    <img class="lart a" src="images/arte-0.svg" alt="" aria-hidden="true"><img class="lart b" src="images/arte-2.svg" alt="" aria-hidden="true"><img class="lart c" src="images/arte-4.svg" alt="" aria-hidden="true"><img class="lart d" src="images/arte-7.svg" alt="" aria-hidden="true">
     <img class="lheart" src="logo-heart-b-alpha.png" alt="Corazón negro chorreante de TengoBolo" width="170" height="170">
     <h2 class="lwm">tengo<b>B</b>olo</h2>
-    <p class="ltag">La red de los artistas</p>
+    <p class="ltag">La red social de los artistas.</p>
     <p class="lsub">Conoce a otros artistas, encuentra bolos o publica el tuyo.</p>
     <div class="lcta">${session&&me?(me.role==='artist'?`<button class="lbtn" data-go="redartistas">Entra en la Red</button>`:`<button class="lbtn" data-go="artistas">Explorar artistas</button>`):`<a class="llink" href="#" data-go="entrar" data-mode="login">Ya tengo cuenta</a>`}</div>
   </section>
@@ -878,6 +951,8 @@ function home(v){
       </ul></details>
     </section>
   </div>
+  <section class="mosaico" aria-label="Disciplinas"><p class="eyebrow">Artistas</p><h2>Cada disciplina, un mundo.</h2><div class="mgrid">${[['Música',1],['Pintura',5],['Danza',2],['Teatro',6],['Magia',3],['Escultura y fotografía',8],['Circo',9]].map(([n,k])=>`<button data-go="entrar" data-role="artist" style="background-image:url(images/arte-${k}.svg)"><b>${n}</b></button>`).join('')}</div></section>
+  ${session&&me?'':`<section class="banda-f"><img src="logo-heart-b-alpha.png" alt="" width="110" height="110"><h2>Entra ahora<br>como fundador.</h2><button data-go="entrar" data-role="artist">Crear mi perfil de artista</button></section>`}
   ${adSlot('inicio')}
   <section class="discb" aria-label="Disciplinas y para quien">
     <div class="dblock">
