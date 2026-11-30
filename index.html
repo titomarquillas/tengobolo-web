@@ -29,6 +29,7 @@
 <meta name="apple-mobile-web-app-title" content="TengoBolo">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"TengoBolo","alternateName":"TengoBolo · La red de artistas a tu alcance","url":"https://tengobolo.es/","inLanguage":"es","description":"La red de artistas a tu alcance: agencias, empresas y particulares encuentran talento para su evento."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TengoBolo","url":"https://tengobolo.es/","logo":"https://tengobolo.es/icon-512.png","email":"tengobolo@proton.me","description":"La red social de los artistas. Solo artistas. Música, pintura, danza, teatro, magia, escultura y circo."}</script>
 <style>
 :root{--ink:#f2f2ef;--ink2:#9b9b95;--bg:#000;--card:#0e0e0e;--line:#232323;--accent:#f2f2ef;--accent2:#d9d9d4;--tint:#161616;--serif:"Helvetica Neue",Helvetica,Arial,sans-serif;--font:"Helvetica Neue",Helvetica,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
 body[data-role=artist]{--accent:#dfa286;--accent2:#c98a6b}
@@ -724,9 +725,17 @@ details.card summary{cursor:pointer;font-size:17px}
 .authseg{background:#f6e9e0}
 .authseg button.on{background:#e0323c}
 .authcard .btn{background:#141414}
+
+.pasalo{margin:48px 0 0;border-radius:32px;padding:38px 44px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;background:linear-gradient(120deg,#fde7d3,#f9d4d8 60%,#e7dff3)}
+.pasalo .eyebrow{font-size:13px;letter-spacing:.14em;color:var(--rojo);font-weight:800;text-transform:uppercase;margin:0}
+.pasalo h2{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:6px 0 8px;letter-spacing:-.03em}.pasalo p{margin:0;max-width:30em}
+.pbtns{display:flex;gap:10px;flex-wrap:wrap}.pbtns.small{margin:4px 0 14px}
+.pb{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid #141414;background:#fff;color:#141414;font:700 15px var(--font);text-decoration:none;cursor:pointer}
+.pb.wa{background:#141414;color:#fff}.pb:hover{transform:translateY(-2px)}
 </style>
 </head>
 <body>
+<noscript><h1>tengoBolo, la red social de los artistas. Solo artistas.</h1><p>Música, pintura, danza, teatro, magia, escultura y circo. Conoce a otros artistas, encuentra bolos o publica el tuyo. Revista cultural con agenda y ayudas.</p><p>Activa JavaScript para usar tengoBolo. Contacto: tengobolo@proton.me</p></noscript>
 <header>
   <div class="bar"><a class="brand" href="/" aria-label="TengoBolo, inicio"><img src="logo-heart-b-alpha.png" alt="" width="38" height="38"><span class="wm">tengo<b>B</b>olo</span><h1 class="sr">TengoBolo</h1></a><span class="zone" id="zone">La red de artistas a tu alcance</span></div>
   <nav aria-label="Secciones" id="nav"></nav>
@@ -873,7 +882,7 @@ async function revista(v){
   const fmtD=d0=>String(d0||'').slice(0,10).split('-').reverse().join('/');
   const upd=d.updated_at?new Date(d.updated_at):null;
   const fmtDT=upd?upd.toLocaleString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
-  let h='<h2>Revista cultural</h2>'+revistaDestacados()
+  let h='<h2>Revista cultural</h2>'+'<p class="pbtns small"><a class="pb wa" href="https://wa.me/?text='+encodeURIComponent('Revista cultural de tengoBolo: agenda, ayudas y noticias para artistas https://tengobolo.es/')+'" target="_blank" rel="noopener">Compartir por WhatsApp</a><button type="button" class="pb" data-copy="https://tengobolo.es/">Copiar enlace</button></p>'+revistaDestacados()
     +'<p class="meta">Agenda y noticias culturales de fuentes institucionales abiertas: Ministerio de Cultura, Madrid y Barcelona. No cubre toda España. Última actualización de los datos: '+fmtDT+'.</p>'
     +'<p class="meta">Mostramos hasta 150 eventos por fuente. El segundo número indica fichas importadas, incluidas las ya terminadas; no es el total de eventos vigentes. Los textos son extractos de la fuente original.</p>'
     +'<div class="dgroups">';
@@ -980,6 +989,7 @@ function home(v){
   </div>
   <section class="mosaico" aria-label="Disciplinas"><p class="eyebrow">Artistas</p><h2>Cada disciplina, un mundo.</h2><div class="mgrid">${[['Música','musica'],['Pintura','pintura'],['Danza','danza'],['Teatro','teatro'],['Magia','magia'],['Escultura','escultura'],['Circo','circo']].map(([n,k])=>`<button data-go="entrar" data-role="artist" style="background-image:url(images/foto/d-${k}.jpg)"><b>${n}</b></button>`).join('')}</div></section>
   ${session&&me?'':`<section class="banda-f"><img src="logo-heart-b-alpha.png" alt="" width="110" height="110"><h2>Entra ahora<br>como fundador.</h2><button data-go="entrar" data-role="artist">Crear mi perfil de artista</button></section>`}
+  <section class="pasalo" aria-label="Compartir tengoBolo"><div><p class="eyebrow">Pásalo</p><h2>¿Conoces a un artista?<br>Cuéntaselo.</h2><p>Cuantos más artistas, mejor red para todos. Es un enlace y un minuto.</p></div><div class="pbtns"><a class="pb wa" href="https://wa.me/?text=${encodeURIComponent('Mira tengoBolo, la red social de los artistas. Solo artistas: https://tengobolo.es/')}" target="_blank" rel="noopener">WhatsApp</a><a class="pb" href="mailto:?subject=${encodeURIComponent('tengoBolo, la red social de los artistas')}&body=${encodeURIComponent('Te paso tengoBolo, la red social de los artistas. Solo artistas: https://tengobolo.es/')}">Correo</a><button type="button" class="pb" data-copy="https://tengobolo.es/">Copiar enlace</button></div></section>
   ${adSlot('inicio')}
   <section class="discb" aria-label="Disciplinas y para quien">
     <div class="dblock">
@@ -1598,6 +1608,8 @@ restore().then(()=>{
   getMe().catch(()=>{});
   import('./request-contract-candidate/request-purchase-entry.js').then(m=>m.deliverPendingPurchaseConfirmation(call,qp.get('purchase_request'))).catch(e=>{try{console.error('confirmacion-pendiente-no-entregada',e&&e.message);}catch{}});
 });
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;e.preventDefault();const t=b.dataset.copy,o=b.dataset.lbl||b.textContent;b.dataset.lbl=o;const ok=()=>{b.textContent='Enlace copiado';setTimeout(()=>{b.textContent=o;},1800);};if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,ok);else ok();});
 </script>
 </body>
 </html>
