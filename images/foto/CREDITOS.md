@@ -13,6 +13,6 @@ Solo CC0 o dominio público, licencia comprobada en la API de Commons el 30/11/2
 - d-pintura: Van Gogh - Starry Night - Google Art Project.jpg | Public domain | Vincent van Gogh | https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg
 - d-danza: Edgar Degas, 1867c - Ballerinas in Pink.jpg | Public domain | Edgar Degas | https://commons.wikimedia.org/wiki/File:Edgar_Degas,_1867c_-_Ballerinas_in_Pink.jpg
 - d-teatro: Cheboygan Opera House (Interior, 2025).jpg | CC0 | Eschaton Transit Authority | https://commons.wikimedia.org/wiki/File:Cheboygan_Opera_House_(Interior,_2025).jpg
-- d-magia: Thurston the Great Magician - Strobridge Litho. Co..jpg | Public domain | Adam Cuerden | https://commons.wikimedia.org/wiki/File:Thurston_the_Great_Magician_-_Strobridge_Litho._Co..jpg
-- d-escultura: Art object sculpture.jpg | CC0 | AmadouSall10 | https://commons.wikimedia.org/wiki/File:Art_object_sculpture.jpg
+- d-magia: 1 of Horns, from The Cloisters Playing Cards MET DP354611.jpg | CC0 |  | https://commons.wikimedia.org/wiki/File:1_of_Horns,_from_The_Cloisters_Playing_Cards_MET_DP354611.jpg
+- d-escultura: Neo-geometric marble sculpture by Manciniart.jpg | CC0 | Manciniart | https://commons.wikimedia.org/wiki/File:Neo-geometric_marble_sculpture_by_Manciniart.jpg
 - d-circo: Circus (Au Cirque) (Circus Ring) MET DP276705.jpg | CC0 | Henri Gabriel Ibels / André Édouard Marty | https://commons.wikimedia.org/wiki/File:Circus_(Au_Cirque)_(Circus_Ring)_MET_DP276705.jpg
