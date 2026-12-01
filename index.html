@@ -820,7 +820,7 @@ async function teaser(v){
   let r=[];try{const x=await fetch(API+'/api/public/bolos');if(x.ok)r=await x.json();}catch{}
   if(tab!=='proyectos'||session)return;
   const card=x=>`<div class="card"><h3>${esc(x.title)}</h3><div class="meta">${esc((x.disciplines||[]).join(', '))}${x.location?' · '+esc(x.location):''}${x.event_date?' · '+esc(fdate(x.event_date)):''}</div></div>`;
-  v.innerHTML=`<h2 class="hbolos">Bolos disponibles</h2><p class="meta">Estos son los últimos bolos publicados. Regístrate para ver el detalle y enviar tu propuesta.</p>${r.length?r.map(card).join(''):'<p>Aún no hay bolos abiertos. Sé el primero en verlos: regístrate.</p>'}<div class="promo"><b>Regístrate para ver más.</b> Es gratis para artistas.</div><div class="row"><button class="btn" id="rg" data-role="artist">Regístrate</button><button class="btn sec" id="lg">Ya tengo cuenta</button></div>`;
+  v.innerHTML=`<h2 class="hbolos">Bolos disponibles</h2><p class="meta">Estos son los últimos bolos publicados. Regístrate para ver el detalle y enviar tu propuesta.</p>${r.length?r.map(card).join(''):'<p>Aún no hay bolos abiertos. Sé el primero en verlos: regístrate.</p>'}<div class="promo"><b>Regístrate para ver más.</b> Crear la cuenta es gratis.</div><div class="row"><button class="btn" id="rg" data-role="artist">Regístrate</button><button class="btn sec" id="lg">Ya tengo cuenta</button></div>`;
   $('#rg').onclick=()=>{rolePre='artist';setTab('entrar');};$('#lg').onclick=()=>{modePre='login';setTab('entrar');};
 }
 
@@ -1105,7 +1105,7 @@ function pricing(v){
   </div>
   <h3>Artistas</h3>
   <div class="pricegrid">
-  <div class="card" id="alta-card"><h3>Alta de artista <span class="tag dst">Pago único</span></h3><p><b class="pprice"><span id="pr-alta">2,99</span> €</b> IVA incluido, una sola vez y sin caducidad. Con el alta tu perfil aparece en el listado (cuando está completo: ciudad, disciplina, bio y foto) y puedes enviar propuestas a los bolos, sin límite y sin comisión. Crear tu cuenta es gratis. Los artistas registrados antes del alta mantienen su alta gratis.</p><div id="pay-alta"></div></div>
+  <div class="card" id="alta-card"><h3>Alta de artista <span class="tag dst">Pago único</span></h3><p><b class="pprice"><span id="pr-alta">2,99</span> €</b> IVA incluido, una sola vez y sin caducidad. Con el alta tu perfil aparece en el listado (cuando está completo: ciudad, disciplina, bio y foto) y puedes enviar propuestas a los bolos, sin límite y sin comisión. Crear tu cuenta es gratis.</p><div id="pay-alta"></div></div>
   <div class="card"><h3>Pro <span class="tag dst">Opcional</span></h3><p><b class="pprice"><span id="pr-p">6</span> €</b> al mes o <b><span id="pr-pa">60</span> € al año</b>. Tu perfil sale el primero en las listas y con la marca "Destacado". Pro se suma al alta de artista, que no cambia.</p><div id="pay-p"></div></div>
   </div>
   <section class="card" id="transferencia-bancaria" aria-labelledby="transfer-title">
@@ -1120,7 +1120,7 @@ function pricing(v){
 <p><a href="/condiciones-contratacion.html">Condiciones de contratación</a> · <a href="/formulario-desistimiento.html">Modelo de desistimiento</a></p>
 <h2>Preguntas frecuentes</h2>
   <details class="card"><summary><b>¿Cobráis comisión?</b></summary><p>No. Nunca cobramos comisión por los bolos. El trato y el pago entre artista y cliente son directos.</p></details>
-  <details class="card"><summary><b>¿Cuánto cuesta para los artistas?</b></summary><p>Crear tu cuenta es gratis. El alta de artista cuesta 2,99 € (IVA incluido), una sola vez y sin caducidad; con ella tu perfil aparece en el listado y puedes enviar propuestas sin límite. Los artistas registrados antes mantienen su alta gratis. Pro es opcional.</p></details>
+  <details class="card"><summary><b>¿Cuánto cuesta para los artistas?</b></summary><p>Crear tu cuenta es gratis. El alta de artista cuesta 2,99 € (IVA incluido), una sola vez y sin caducidad; con ella tu perfil aparece en el listado y puedes enviar propuestas sin límite. Pro es opcional.</p></details>
   <details class="card"><summary><b>¿Qué incluye Pro?</b></summary><p>Visibilidad: tu perfil sale el primero en las listas y con la marca "Destacado".</p></details>
   <details class="card"><summary><b>¿Por qué mi perfil no aparece en el listado?</b></summary><p>Para aparecer necesitas ciudad, al menos una disciplina, una bio de 30 letras o más y foto de perfil. Lo ves en Mi perfil.</p></details>
   <details class="card"><summary><b>¿Cuándo se ven los datos de contacto?</b></summary><p>Los clientes con plan o bolo suelto activo pueden ver los perfiles completos y escribir a los artistas por mensajes internos. El teléfono del artista solo se muestra si él lo añade.</p></details>
