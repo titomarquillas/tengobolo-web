@@ -1137,7 +1137,7 @@ async function loadPayCfg(){
     const r=await fetch(API+'/api/payments/config');if(!r.ok)return;const c=await r.json();
     if(session&&!me){try{await getMe();}catch{}}
     const eur=n=>String(n).replace('.',',');const P=c.prices||{};
-    [['pr-alta','artist_signup'],['pr-s','single'],['pr-m','monthly'],['pr-a','annual'],['pr-p','pro_monthly'],['pr-pa','pro_annual']].forEach(([id,k])=>{const e=$('#'+id);if(e&&P[k])e.textContent=eur(P[k]);});
+    [['pr-s','single'],['pr-m','monthly'],['pr-a','annual'],['pr-p','pro_monthly'],['pr-pa','pro_annual']].forEach(([id,k])=>{const e=$('#'+id);if(e&&P[k])e.textContent=eur(P[k]);});
     const off=(label='Este plan')=>'<p class="sub">'+label+': no disponible para contratación con tarjeta.</p>';
     // Card only: fail closed unless the server exposes the current purchase flow.
     const plans=new Set(Array.isArray(c.plans)?c.plans.filter(p=>typeof p==='string'):[]);
