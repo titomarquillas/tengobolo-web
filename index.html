@@ -792,7 +792,7 @@ function setTab(t){tab=t;render();window.scrollTo(0,0);}
 function renderNav(){paint();
   if(session&&!me&&!meBusy){meBusy=true;getMe().catch(()=>{}).finally(()=>{meBusy=false;});}
   const rl=session&&me?me.role:null;
-  const items=[['inicio','Inicio'],['revista','Revista'],...(rl==='artist'?[['redartistas','<img class="bh" src="logo-heart-b-alpha.png" alt="" width="18" height="18">Red'],['proyectos','Ver bolos'+(NEWB>0?' ('+NEWB+')':'')],['artistas','Artistas'],['propuestas','Mis candidaturas']]:rl==='agency'?[['artistas','Artistas'],['publicar','Publicar un bolo'],['propuestas','Propuestas'+(PROPEND>0?' ('+PROPEND+')':'')]]:[['artistas','Artistas'],['publicar','Publicar un bolo']]),...(session?[['mensajes','Mensajes'+(UNREAD>0?' ('+UNREAD+')':'')]]:[]),...(session?[]:[['precios','Precios'],['quienes','Quiénes somos']]),...(isAdmin?[['gestoria','Gestoría']]:[]),[session?'perfil':'entrar',session?'Mi perfil':'Entrar'],...(session?[['mas','Más']]:[])];
+  const items=[['inicio','Inicio'],['revista','Revista'],...(rl==='artist'?[['redartistas','<img class="bh" src="logo-heart-b-alpha.png" alt="" width="18" height="18">Red'],['proyectos','Ver bolos'+(NEWB>0?' ('+NEWB+')':'')],['artistas','Artistas'],['propuestas','Mis candidaturas']]:rl==='agency'?[['artistas','Artistas'],['publicar','Publicar un bolo'],['propuestas','Propuestas'+(PROPEND>0?' ('+PROPEND+')':'')]]:[['artistas','Artistas'],['publicar','Publicar un bolo']]),...(session?[['mensajes','Mensajes'+(UNREAD>0?' ('+UNREAD+')':'')]]:[]),...(session?[]:[['precios','Precios'],['quienes','Quiénes somos']]),...(isAdmin?[['gestoria','Gestoría'],['altas','Altas']]:[]),[session?'perfil':'entrar',session?'Mi perfil':'Entrar'],...(session?[['mas','Más']]:[])];
 const ICO={inicio:'<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
 revista:'<svg viewBox="0 0 24 24"><path d="M4 4h13a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M19 8h1a1.5 1.5 0 0 1 1.5 1.5V18a2 2 0 0 1-2 2h-1"/><path d="M7.5 8.5h6M7.5 12h6M7.5 15.5h4"/></svg>',
 redartistas:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>',
@@ -804,6 +804,7 @@ mensajes:'<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1
 precios:'<svg viewBox="0 0 24 24"><path d="M20.6 13.4 11 3H4v7l9.6 10.4a2 2 0 0 0 2.8 0l4.2-4.2a2 2 0 0 0 0-2.8z"/><circle cx="7.5" cy="7.5" r="1"/></svg>',
 quienes:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
 gestoria:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6z"/></svg>',
+altas:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M18 8v6M15 11h6"/></svg>',
 perfil:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>',
 mas:'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
 entrar:'<svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5M15 12H3"/></svg>'};
@@ -933,7 +934,7 @@ function needLogin(){return `<h2>Necesitas entrar</h2><p>Para ver esto, crea tu 
 async function render(){
   renderNav();const v=$('#view');
   if(tab==='proyectos'&&!session)return teaser(v);
-  if(['artistas','proyectos','publicar','propuestas','perfil','gestoria','mensajes','redartistas'].includes(tab)&&!session){v.innerHTML=needLogin();$('#go').onclick=()=>setTab('entrar');return;}
+  if(['artistas','proyectos','publicar','propuestas','perfil','gestoria','altas','mensajes','redartistas'].includes(tab)&&!session){v.innerHTML=needLogin();$('#go').onclick=()=>setTab('entrar');return;}
   if(tab==='inicio')return home(v);
   if(tab==='entrar')return enter(v);
   if(tab==='revista')return revista(v);
@@ -946,6 +947,7 @@ async function render(){
   if(tab==='publicar')return publish(v);
   if(tab==='perfil')return profile(v);
   if(tab==='gestoria')return gestoria(v);
+  if(tab==='altas')return altas(v);
   if(tab==='mensajes')return inbox(v);
 }
 function home(v){
@@ -1227,6 +1229,14 @@ function proposalsView(v){loading(v,async()=>{
     box.querySelectorAll('button[data-tm]').forEach(b=>b.onclick=()=>thread(v,b.dataset.tm,b.dataset.tn));}catch{}});
   v.querySelectorAll('button[data-c]').forEach(b=>b.onclick=async()=>{const box=document.getElementById('c'+b.dataset.p);try{const c=await call('/api/projects/'+encodeURIComponent(b.dataset.c)+'/contact',{auth:true});box.innerHTML=`<div class="msg info"><b>Teléfono:</b> ${esc(c.phone||'no indicado')}<br><b>Dirección:</b> ${esc(c.address||'no indicada')}</div>`;}catch(e){box.innerHTML=msg('err',e.message);}});
   v.querySelectorAll('button[data-d]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await call('/api/proposals/'+encodeURIComponent(b.dataset.id)+'/status',{method:'PATCH',auth:true,body:{status:b.dataset.d}});refreshUnread();proposalsView(v);}catch(e){b.disabled=false;v.insertAdjacentHTML('afterbegin',msg('err',e.message));}});
+});}
+/* ---- Altas: lista de registros para el administrador (nombre, rol, ciudad, fecha). Sin correo ni telefono. ---- */
+function altas(v){loading(v,async()=>{
+  if(!isAdmin){try{await call('/api/admin/status',{auth:true});isAdmin=true;renderNav();}catch{v.innerHTML='<h2>Zona privada</h2><p>Esta sección es solo para el administrador de TengoBolo.</p>';return;}}
+  const rows=await call('/api/admin/signups',{auth:true});
+  const RL={artist:'Artista',agency:'Cliente'};
+  const fd=d=>{try{return new Date(d).toLocaleString('es-ES',{timeZone:'Europe/Madrid',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});}catch{return '';}};
+  v.innerHTML='<h2>Altas</h2><p class="meta">Los últimos registros, de más nuevo a más antiguo. Solo nombre, tipo de cuenta, ciudad y fecha. Esta lista solo la ve el administrador.</p>'+(rows.length?'<div class="agrid">'+rows.map(r=>`<div class="acard2"><h3>${esc(r.name||'(sin nombre)')}</h3><div class="meta">${esc(RL[r.role]||r.role||'')} · ${esc(r.location||'sin ciudad')}</div><div class="meta">${esc(fd(r.created_at))}</div></div>`).join('')+'</div>':'<p>Todavía no hay altas.</p>');
 });}
 /* ---- Gestoría: zona privada del administrador (facturas y cobros) ----
    Solo la ve quien la base de datos reconoce como administrador (app_admins).
